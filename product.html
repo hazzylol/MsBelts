@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>WWE Big Gold World Heavyweight · MS Belts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css" />
+
+<style>
+/* ============================================================
+   PRODUCT DETAIL — page specific
+   ============================================================ */
+.pdp {
+  padding: clamp(40px, 5vw, 64px) 0 clamp(72px, 8vw, 120px);
+}
+.pdp__crumbs {
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--bone-300);
+  margin-bottom: 32px;
+}
+.pdp__crumbs a { color: var(--bone-300); transition: color 0.2s; }
+.pdp__crumbs a:hover { color: var(--gold-500); }
+.pdp__crumbs span { color: var(--gold-500); margin: 0 10px; }
+
+.pdp__main {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: clamp(40px, 5vw, 72px);
+  align-items: start;
+}
+
+/* Gallery */
+.pdp__gallery {
+  position: sticky;
+  top: 100px;
+}
+.pdp__hero-img {
+  position: relative;
+  aspect-ratio: 4/5;
+  background: var(--ink-800);
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  margin-bottom: 14px;
+}
+.pdp__hero-img img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s;
+}
+.pdp__hero-img:hover img { transform: scale(1.04); }
+.pdp__hero-tag {
+  position: absolute;
+  top: 18px; left: 18px;
+  background: var(--blood-700);
+  color: var(--bone-100);
+  padding: 8px 14px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.pdp__hero-zoom {
+  position: absolute;
+  bottom: 18px; right: 18px;
+  width: 44px; height: 44px;
+  background: rgba(10,8,7,0.7);
+  backdrop-filter: blur(8px);
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--bone-100);
+}
+.pdp__thumbs {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+.pdp__thumb {
+  aspect-ratio: 1/1;
+  background: var(--ink-800);
+  border: 1px solid var(--rule);
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+.pdp__thumb img { width: 100%; height: 100%; object-fit: cover; }
+.pdp__thumb.is-active { border-color: var(--gold-500); }
+
+/* Detail */
+.pdp__detail {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.pdp__series {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-500);
+  margin-bottom: 12px;
+}
+.pdp__title {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 4.4vw, 64px);
+  line-height: 0.96;
+  text-transform: uppercase;
+  letter-spacing: 0.005em;
+}
+.pdp__title em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--gold-500);
+  text-transform: none;
+}
+.pdp__reviews {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 13px;
+  color: var(--bone-300);
+}
+.pdp__reviews .stars { color: var(--gold-500); letter-spacing: 2px; }
+.pdp__price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  padding: 22px 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+.pdp__price {
+  font-family: var(--font-display);
+  font-size: 44px;
+  color: var(--bone-100);
+  letter-spacing: 0.02em;
+}
+.pdp__price-old {
+  font-size: 22px;
+  color: var(--bone-400);
+  text-decoration: line-through;
+}
+.pdp__price-save {
+  margin-left: auto;
+  background: var(--blood-700);
+  color: var(--bone-100);
+  padding: 6px 12px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.pdp__lede {
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--bone-200);
+}
+
+/* Configurator */
+.pdp__config {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.opt {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.opt__label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.opt__label .lab {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--bone-300);
+}
+.opt__label .val {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 15px;
+  color: var(--gold-500);
+}
+.opt__row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.opt__pill {
+  height: 40px;
+  padding: 0 18px;
+  background: transparent;
+  border: 1px solid var(--rule);
+  color: var(--bone-200);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s;
+}
+.opt__pill:hover { border-color: var(--gold-500); color: var(--gold-500); }
+.opt__pill.is-active {
+  border-color: var(--gold-500);
+  background: rgba(212,175,55,0.08);
+  color: var(--bone-100);
+}
+.opt__pill .delta {
+  font-size: 10px;
+  color: var(--bone-400);
+  letter-spacing: 0.04em;
+  font-weight: 400;
+}
+.opt__pill.is-active .delta { color: var(--gold-500); }
+.opt__swatch-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.opt__swatch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+.opt__swatch-dot {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.opt__swatch:hover .opt__swatch-dot { transform: scale(1.08); }
+.opt__swatch.is-active .opt__swatch-dot { border-color: var(--gold-500); }
+.opt__swatch-name {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--bone-300);
+}
+
+.opt__input {
+  height: 48px;
+  padding: 0 18px;
+  background: transparent;
+  border: 1px solid var(--rule-gold);
+  color: var(--bone-100);
+  font-family: var(--font-body);
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  width: 100%;
+}
+.opt__input:focus { outline: 1px solid var(--gold-500); border-color: var(--gold-500); }
+.opt__hint {
+  font-size: 11px;
+  color: var(--bone-400);
+  letter-spacing: 0.08em;
+}
+
+/* Quantity + add to cart */
+.pdp__buyrow {
+  display: flex;
+  gap: 12px;
+  align-items: stretch;
+  margin-top: 6px;
+}
+.pdp__qty {
+  display: flex;
+  border: 1px solid var(--rule-gold);
+}
+.pdp__qty button {
+  width: 48px;
+  height: 60px;
+  color: var(--bone-100);
+  font-size: 18px;
+  transition: background 0.2s;
+}
+.pdp__qty button:hover { background: var(--ink-700); color: var(--gold-500); }
+.pdp__qty input {
+  width: 56px;
+  height: 60px;
+  border: 0;
+  border-left: 1px solid var(--rule-gold);
+  border-right: 1px solid var(--rule-gold);
+  background: transparent;
+  color: var(--bone-100);
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 22px;
+  letter-spacing: 0.05em;
+}
+.pdp__qty input::-webkit-outer-spin-button, .pdp__qty input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.pdp__add { flex: 1; }
+.pdp__buy-now { width: 60px; padding: 0; }
+
+/* Trust mini */
+.pdp__trust {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 18px 0;
+  margin-top: 14px;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+.pdp__trust-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--bone-200);
+}
+.pdp__trust-item svg { color: var(--gold-500); flex-shrink: 0; }
+
+/* Tabs */
+.pdp-tabs {
+  margin-top: clamp(64px, 8vw, 100px);
+  border-top: 1px solid var(--rule);
+}
+.pdp-tabs__nav {
+  display: flex;
+  gap: 0;
+  border-bottom: 1px solid var(--rule);
+}
+.pdp-tabs__btn {
+  padding: 22px 28px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--bone-300);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: color 0.2s, border-color 0.2s;
+}
+.pdp-tabs__btn:hover { color: var(--gold-500); }
+.pdp-tabs__btn.is-active {
+  color: var(--gold-500);
+  border-color: var(--gold-500);
+}
+.pdp-tabs__body {
+  padding: 48px 0;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 56px;
+}
+.pdp-tabs__body p {
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--bone-200);
+  margin-bottom: 16px;
+}
+.pdp-tabs__body h4 {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 24px;
+  color: var(--bone-100);
+  margin-bottom: 16px;
+}
+.spec-table {
+  width: 100%;
+  border-top: 1px solid var(--rule-gold);
+}
+.spec-table tr td {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 14px;
+}
+.spec-table tr td:first-child {
+  color: var(--bone-400);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 11px;
+  width: 40%;
+}
+.spec-table tr td:last-child {
+  color: var(--bone-100);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 16px;
+}
+
+/* Related */
+.pdp-related {
+  background: var(--ink-850);
+  border-top: 1px solid var(--rule);
+  padding: clamp(64px, 8vw, 100px) 0;
+}
+.product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+
+@media (max-width: 980px) {
+  .pdp__main { grid-template-columns: 1fr; }
+  .pdp__gallery { position: static; }
+  .pdp-tabs__body { grid-template-columns: 1fr; }
+  .product-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Cart drawer (shared minimal) */
+.cart-overlay { position: fixed; inset: 0; background: rgba(10,8,7,0.6); backdrop-filter: blur(4px); opacity: 0; pointer-events: none; transition: opacity 0.3s; z-index: 100; }
+.cart-overlay.is-open { opacity: 1; pointer-events: auto; }
+.cart-drawer { position: fixed; top: 0; right: 0; width: min(420px, 90vw); height: 100vh; background: var(--ink-850); border-left: 1px solid var(--rule-gold); transform: translateX(100%); transition: transform 0.4s cubic-bezier(.6,.05,.2,1); z-index: 101; display: flex; flex-direction: column; }
+.cart-drawer.is-open { transform: none; }
+.cart-drawer__head { display: flex; align-items: center; justify-content: space-between; padding: 24px 28px; border-bottom: 1px solid var(--rule); }
+.cart-drawer__title { font-family: var(--font-display); font-size: 22px; letter-spacing: 0.16em; text-transform: uppercase; }
+.cart-drawer__body { flex: 1; padding: 60px 28px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; }
+.cart-drawer__body p { color: var(--bone-300); font-size: 14px; max-width: 280px; }
+</style>
+</head>
+
+<body>
+
+<div class="announce">
+  <div class="announce__track">
+    <span class="announce__item">Free worldwide shipping over $300</span><span class="announce__dot"></span>
+    <span class="announce__item">Custom belts now booking 4-week turnaround</span><span class="announce__dot"></span>
+    <span class="announce__item">24K gold-plated CNC series — back in stock</span><span class="announce__dot"></span>
+    <span class="announce__item">Bulk pricing for promotions &amp; tournaments</span><span class="announce__dot"></span>
+    <span class="announce__item">Free worldwide shipping over $300</span><span class="announce__dot"></span>
+  </div>
+</div>
+
+<header class="header">
+  <div class="container header__inner">
+    <nav class="header__nav">
+      <a href="shop.html">Shop</a>
+      <a href="builder.html">Custom Builder</a>
+      <a href="about.html">About</a>
+      <a href="blog.html">Journal</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <a class="header__brand" href="index.html"><span class="header__brand-text">MS <em>Belts</em></span></a>
+    <div class="header__tools">
+      <button class="icon-btn" aria-label="Search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+      <button class="icon-btn" aria-label="Account"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg></button>
+      <button class="icon-btn" aria-label="Cart" data-cart-toggle>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 6h15l-2 11H7L5 6Z"/><path d="M5 6 4 3H2"/><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg>
+        <span class="badge" data-cart-count style="display:none;">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<section class="pdp">
+  <div class="container">
+    <div class="pdp__crumbs">
+      <a href="index.html">Home</a><span>/</span>
+      <a href="shop.html">Shop</a><span>/</span>
+      <a href="shop.html">24K Gold Series</a><span>/</span>
+      Big Gold Heavyweight
+    </div>
+
+    <div class="pdp__main">
+
+      <!-- Gallery -->
+      <div class="pdp__gallery">
+        <div class="pdp__hero-img">
+          <span class="pdp__hero-tag">Save $74</span>
+          <img id="pdpHero" src="https://msbelts.com/cdn/shop/files/9cdbbf841338318bd43165e3d87b7eff.jpg?crop=center&v=1744061803&width=1200" alt="WWE Big Gold World Heavyweight" />
+          <button class="pdp__hero-zoom" aria-label="Zoom"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M8 11h6M11 8v6"/></svg></button>
+        </div>
+        <div class="pdp__thumbs">
+          <div class="pdp__thumb is-active" data-img="https://msbelts.com/cdn/shop/files/9cdbbf841338318bd43165e3d87b7eff.jpg?crop=center&v=1744061803&width=1200">
+            <img src="https://msbelts.com/cdn/shop/files/9cdbbf841338318bd43165e3d87b7eff.jpg?crop=center&v=1744061803&width=240" alt="" />
+          </div>
+          <div class="pdp__thumb" data-img="https://msbelts.com/cdn/shop/files/maxresdefault_6.jpg?crop=center&v=1744061804&width=1200">
+            <img src="https://msbelts.com/cdn/shop/files/maxresdefault_6.jpg?crop=center&v=1744061804&width=240" alt="" />
+          </div>
+          <div class="pdp__thumb" data-img="https://msbelts.com/cdn/shop/files/8e1eb8f4bf2fe9d8119fcbc5353f8b0d.jpg?crop=center&v=1744061804&width=1200">
+            <img src="https://msbelts.com/cdn/shop/files/8e1eb8f4bf2fe9d8119fcbc5353f8b0d.jpg?crop=center&v=1744061804&width=240" alt="" />
+          </div>
+          <div class="pdp__thumb" data-img="https://msbelts.com/cdn/shop/files/9cdbbf841338318bd43165e3d87b7eff.jpg?crop=center&v=1744061803&width=1200&height=1500">
+            <img src="https://msbelts.com/cdn/shop/files/9cdbbf841338318bd43165e3d87b7eff.jpg?crop=center&v=1744061803&width=240&height=240" alt="" />
+          </div>
+          <div class="pdp__thumb" data-img="https://msbelts.com/cdn/shop/files/1920x.webp?crop=center&v=1744146431&width=1200">
+            <img src="https://msbelts.com/cdn/shop/files/1920x.webp?crop=center&v=1744146431&width=240" alt="" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Detail -->
+      <div class="pdp__detail">
+        <div>
+          <div class="pdp__series">24K Gold Series · WCW Legacy · No. 04</div>
+          <h1 class="pdp__title">WWE Big Gold<br/>World <em>heavyweight.</em></h1>
+        </div>
+
+        <div class="pdp__reviews">
+          <span class="stars">★ ★ ★ ★ ★</span>
+          <span>4.9</span>
+          <span style="color:var(--bone-400);">·</span>
+          <a href="#reviews" style="color:var(--gold-500);border-bottom:1px solid var(--rule-gold);padding-bottom:2px;">218 reviews</a>
+          <span style="color:var(--bone-400);">·</span>
+          <span>2,140+ sold</span>
+        </div>
+
+        <div class="pdp__price-row">
+          <span class="pdp__price">$425</span>
+          <span class="pdp__price-old">$499</span>
+          <span class="pdp__price-save">Save $74</span>
+        </div>
+
+        <p class="pdp__lede">
+          The most decorated title in wrestling, faithfully re-forged. Heavy 16-pound CNC zinc plate, hand-polished and electroplated in real 24K. Top-grain leather strap, hand-stitched. Built to be lifted overhead — and to be passed down.
+        </p>
+
+        <!-- Configurator -->
+        <div class="pdp__config">
+
+          <div class="opt">
+            <div class="opt__label">
+              <span class="lab">Plate Finish</span>
+              <span class="val">24K Gold Plated</span>
+            </div>
+            <div class="opt__row">
+              <button class="opt__pill">Gold Plated <span class="delta">— Included</span></button>
+              <button class="opt__pill is-active">24K Plated <span class="delta">— Included</span></button>
+              <button class="opt__pill">Antique Bronze <span class="delta">+ $48</span></button>
+            </div>
+          </div>
+
+          <div class="opt">
+            <div class="opt__label">
+              <span class="lab">Leather Color</span>
+              <span class="val">Midnight Black</span>
+            </div>
+            <div class="opt__swatch-row">
+              <div class="opt__swatch is-active"><span class="opt__swatch-dot" style="background:#1a1a1a;"></span><span class="opt__swatch-name">Black</span></div>
+              <div class="opt__swatch"><span class="opt__swatch-dot" style="background:#6e0505;"></span><span class="opt__swatch-name">Blood</span></div>
+              <div class="opt__swatch"><span class="opt__swatch-dot" style="background:#4a2c12;"></span><span class="opt__swatch-name">Cognac</span></div>
+              <div class="opt__swatch"><span class="opt__swatch-dot" style="background:#1d3b6e;"></span><span class="opt__swatch-name">Navy</span></div>
+              <div class="opt__swatch"><span class="opt__swatch-dot" style="background:#7a5a2a;"></span><span class="opt__swatch-name">Tan</span></div>
+              <div class="opt__swatch"><span class="opt__swatch-dot" style="background:#fff8eb;"></span><span class="opt__swatch-name">Bone</span></div>
+              <div class="opt__swatch"><span class="opt__swatch-dot" style="background:#0d4a2c;"></span><span class="opt__swatch-name">Emerald</span></div>
+            </div>
+          </div>
+
+          <div class="opt">
+            <div class="opt__label">
+              <span class="lab">Strap Length</span>
+              <span class="val">60″ Standard</span>
+            </div>
+            <div class="opt__row">
+              <button class="opt__pill">52″ <span class="delta">— Cruiser</span></button>
+              <button class="opt__pill is-active">60″ <span class="delta">— Standard</span></button>
+              <button class="opt__pill">68″ <span class="delta">+ $24</span></button>
+            </div>
+          </div>
+
+          <div class="opt">
+            <div class="opt__label">
+              <span class="lab">Nameplate Engraving</span>
+              <span class="val">Optional · + $39</span>
+            </div>
+            <input type="text" class="opt__input" placeholder="Enter the champion's name…" maxlength="22" value="" />
+            <span class="opt__hint">Hand-engraved on the brass nameplate · Max 22 characters · Adds $39</span>
+          </div>
+
+        </div>
+
+        <!-- Buy row -->
+        <div class="pdp__buyrow">
+          <div class="pdp__qty">
+            <button>−</button>
+            <input type="number" value="1" min="1" max="20" />
+            <button>+</button>
+          </div>
+          <button class="btn btn--gold pdp__add" data-add-cart>Add to Cart · $425</button>
+          <button class="btn btn--ghost pdp__buy-now" aria-label="Add to wishlist">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-4.6-9-9c-1.2-2.7.2-6 3-6.6 2-.4 3.7.6 4.5 2 .8-1.4 2.5-2.4 4.5-2 2.8.6 4.2 3.9 3 6.6-2 4.4-6 9-6 9Z"/></svg>
+          </button>
+        </div>
+
+        <button class="btn btn--bone" style="width:100%;">Buy Now with Shop Pay</button>
+
+        <!-- Trust -->
+        <div class="pdp__trust">
+          <div class="pdp__trust-item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 7h13l4 4v6h-2M3 17V7M3 17h2"/><circle cx="8" cy="17" r="2"/><circle cx="18" cy="17" r="2"/></svg>
+            Ships in 7-10 days · Tracked
+          </div>
+          <div class="pdp__trust-item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2 4 5v6c0 5 3.5 9 8 11 4.5-2 8-6 8-11V5l-8-3Z"/></svg>
+            Lifetime plate warranty
+          </div>
+          <div class="pdp__trust-item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M21 12c0 5-4 9-9 9s-9-4-9-9 4-9 9-9 9 4 9 9Z"/><path d="m9 12 2 2 4-4"/></svg>
+            30-day returns
+          </div>
+          <div class="pdp__trust-item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 8h18M3 12h18M3 16h12"/></svg>
+            Custom engraving available
+          </div>
+        </div>
+
+        <!-- mini specs -->
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <span class="chip chip--gold"><span class="chip__dot"></span>CNC Zinc</span>
+          <span class="chip chip--gold"><span class="chip__dot"></span>24K Plated</span>
+          <span class="chip chip--gold"><span class="chip__dot"></span>16 lbs</span>
+          <span class="chip chip--gold"><span class="chip__dot"></span>60″ Strap</span>
+          <span class="chip chip--gold"><span class="chip__dot"></span>Hand-stitched</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Tabs -->
+    <div class="pdp-tabs" id="reviews">
+      <div class="pdp-tabs__nav">
+        <button class="pdp-tabs__btn is-active" data-tab="desc">Description</button>
+        <button class="pdp-tabs__btn" data-tab="specs">Specifications</button>
+        <button class="pdp-tabs__btn" data-tab="care">Care &amp; Shipping</button>
+        <button class="pdp-tabs__btn" data-tab="reviews">Reviews (218)</button>
+      </div>
+
+      <div class="pdp-tabs__body" data-tab-panel="desc">
+        <div>
+          <h4>A faithful re-forge of the most decorated title in wrestling.</h4>
+          <p>
+            The original Big Gold debuted in 1986 and held the line from the NWA through WCW and finally WWE — passed between every legitimate world champion of the modern era. We re-forged it with the same proportions and the same warmth, using techniques that didn't exist when the original was made.
+          </p>
+          <p>
+            Each plate is CNC-cut from solid zinc, then hand-deburred and electroplated in real 24 karat gold. The center medallion is set with a beveled globe and hand-painted in fired enamel. Side plates are cast separately and pinned, not glued. The strap is top-grain leather, dyed to order, hand-stitched with bonded nylon thread, and reinforced behind every plate.
+          </p>
+          <p>
+            What you receive is a 16-pound object meant to be lifted overhead. It feels exactly how you remember.
+          </p>
+        </div>
+        <div>
+          <h4 style="margin-bottom:24px;">What's in the box</h4>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:14px;">
+            <li style="display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--bone-200);"><span style="color:var(--gold-500);">✦</span> Championship belt, fully assembled</li>
+            <li style="display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--bone-200);"><span style="color:var(--gold-500);">✦</span> Velvet carrying case with shoulder strap</li>
+            <li style="display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--bone-200);"><span style="color:var(--gold-500);">✦</span> Certificate of authenticity, hand-numbered</li>
+            <li style="display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--bone-200);"><span style="color:var(--gold-500);">✦</span> Microfibre polish cloth &amp; jeweler's brush</li>
+            <li style="display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--bone-200);"><span style="color:var(--gold-500);">✦</span> Sizing &amp; care manual</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pdp-tabs__body" data-tab-panel="specs" style="display:none;">
+        <table class="spec-table">
+          <tr><td>Series</td><td>24K Gold</td></tr>
+          <tr><td>Plate Material</td><td>CNC Zinc · 24K Plated</td></tr>
+          <tr><td>Total Weight</td><td>16 lbs / 7.3 kg</td></tr>
+          <tr><td>Strap Material</td><td>Top-grain Leather</td></tr>
+          <tr><td>Strap Length</td><td>60″ Standard (52″ &amp; 68″ available)</td></tr>
+          <tr><td>Center Plate</td><td>12.5″ × 9.5″</td></tr>
+          <tr><td>Side Plates</td><td>5″ × 4″ each (4 total)</td></tr>
+          <tr><td>Hardware</td><td>Brass snaps · gold finish</td></tr>
+          <tr><td>Stitching</td><td>Bonded nylon · 277 tex</td></tr>
+          <tr><td>Origin</td><td>Hand-forged · MS Creation Intl</td></tr>
+        </table>
+        <div>
+          <h4>Tolerances</h4>
+          <p>All CNC plates are held to ±0.5 mm tolerance. Edges are hand-deburred. Plating thickness is electrochemically controlled to ±0.2 μm.</p>
+          <h4 style="margin-top:24px;">Authenticity</h4>
+          <p>Every belt ships with a hand-numbered certificate of authenticity matched to the strap's hidden serial stamp. Re-registration available for resale.</p>
+        </div>
+      </div>
+
+      <div class="pdp-tabs__body" data-tab-panel="care" style="display:none;">
+        <div>
+          <h4>Shipping</h4>
+          <p>Standard belts ship in 7–10 business days, tracked and insured worldwide. Express options available at checkout. Custom engraving adds 5–7 business days. Production-to-door for fully custom builds is 4 weeks.</p>
+          <h4 style="margin-top:24px;">Returns</h4>
+          <p>30-day return window on uncustomized belts in their original condition. Custom and engraved orders are final sale, but we'll repair anything we made for as long as we exist. If it cracks, it comes home.</p>
+        </div>
+        <div>
+          <h4>Care</h4>
+          <p>Wipe plates with the included microfiber after handling — fingerprints will dull the polish over weeks. Use the jeweler's brush along plate edges only; avoid solvents. Store the belt rolled, plate-side out, in the velvet case. Avoid prolonged direct sunlight on the leather.</p>
+          <h4 style="margin-top:24px;">Repolish service</h4>
+          <p>Send your belt back any time for a hand re-polish and strap conditioning — $48 + return shipping. We'll re-stamp the serial on completion.</p>
+        </div>
+      </div>
+
+      <div class="pdp-tabs__body" data-tab-panel="reviews" style="display:none;">
+        <div style="display:flex;flex-direction:column;gap:32px;">
+          <div style="display:flex;align-items:center;gap:32px;padding-bottom:24px;border-bottom:1px solid var(--rule);">
+            <div style="text-align:center;">
+              <div style="font-family:var(--font-display);font-size:64px;color:var(--gold-500);line-height:1;">4.9</div>
+              <div style="color:var(--gold-500);letter-spacing:3px;margin-top:6px;">★ ★ ★ ★ ★</div>
+              <div style="font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--bone-400);margin-top:8px;">218 verified</div>
+            </div>
+            <div style="flex:1;display:flex;flex-direction:column;gap:8px;">
+              <div style="display:flex;align-items:center;gap:14px;font-size:12px;color:var(--bone-300);"><span style="width:30px;">5★</span><div style="flex:1;height:6px;background:var(--rule);position:relative;"><div style="position:absolute;inset:0 7% 0 0;background:var(--gold-500);"></div></div><span style="width:30px;text-align:right;">202</span></div>
+              <div style="display:flex;align-items:center;gap:14px;font-size:12px;color:var(--bone-300);"><span style="width:30px;">4★</span><div style="flex:1;height:6px;background:var(--rule);position:relative;"><div style="position:absolute;inset:0 92% 0 0;background:var(--gold-500);"></div></div><span style="width:30px;text-align:right;">14</span></div>
+              <div style="display:flex;align-items:center;gap:14px;font-size:12px;color:var(--bone-300);"><span style="width:30px;">3★</span><div style="flex:1;height:6px;background:var(--rule);position:relative;"><div style="position:absolute;inset:0 99% 0 0;background:var(--gold-500);"></div></div><span style="width:30px;text-align:right;">2</span></div>
+              <div style="display:flex;align-items:center;gap:14px;font-size:12px;color:var(--bone-300);"><span style="width:30px;">2★</span><div style="flex:1;height:6px;background:var(--rule);"></div><span style="width:30px;text-align:right;">0</span></div>
+              <div style="display:flex;align-items:center;gap:14px;font-size:12px;color:var(--bone-300);"><span style="width:30px;">1★</span><div style="flex:1;height:6px;background:var(--rule);"></div><span style="width:30px;text-align:right;">0</span></div>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:24px;">
+            <div style="padding-bottom:24px;border-bottom:1px solid var(--rule);">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                <div>
+                  <span style="color:var(--gold-500);letter-spacing:2px;">★ ★ ★ ★ ★</span>
+                  <h4 style="display:inline;margin-left:14px;font-family:var(--font-serif);font-style:italic;font-size:18px;">"It's heavier than I expected — in the best way."</h4>
+                </div>
+                <span style="font-size:11px;letter-spacing:.18em;color:var(--bone-400);">2 weeks ago</span>
+              </div>
+              <p style="color:var(--bone-200);line-height:1.6;">The plate weight surprised me. I thought it would feel like a costume piece — this feels like a championship. The 24K finish is deep and warm. Engraving on the nameplate is sharp. Worth every dollar.</p>
+              <div style="margin-top:14px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--bone-400);"><b style="color:var(--gold-500);">David R.</b> · Verified Buyer · United States</div>
+            </div>
+
+            <div style="padding-bottom:24px;border-bottom:1px solid var(--rule);">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                <div>
+                  <span style="color:var(--gold-500);letter-spacing:2px;">★ ★ ★ ★ ★</span>
+                  <h4 style="display:inline;margin-left:14px;font-family:var(--font-serif);font-style:italic;font-size:18px;">"Bought it for my dad's 60th."</h4>
+                </div>
+                <span style="font-size:11px;letter-spacing:.18em;color:var(--bone-400);">1 month ago</span>
+              </div>
+              <p style="color:var(--bone-200);line-height:1.6;">He's been a wrestling fan since the 80s. We had it engraved with his name and the date. He's had it on his shoulder more than off it since. Wrapping was a beautiful velvet case — felt like opening a Rolex.</p>
+              <div style="margin-top:14px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--bone-400);"><b style="color:var(--gold-500);">Samantha L.</b> · Verified Buyer · United Kingdom</div>
+            </div>
+
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                <div>
+                  <span style="color:var(--gold-500);letter-spacing:2px;">★ ★ ★ ★ ★</span>
+                  <h4 style="display:inline;margin-left:14px;font-family:var(--font-serif);font-style:italic;font-size:18px;">"Champion of our gym now."</h4>
+                </div>
+                <span style="font-size:11px;letter-spacing:.18em;color:var(--bone-400);">2 months ago</span>
+              </div>
+              <p style="color:var(--bone-200);line-height:1.6;">We crown a new champion at the end of every tournament season. This belt is now the trophy. It's been passed between five people in six months and not a scratch on it.</p>
+              <div style="margin-top:14px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--bone-400);"><b style="color:var(--gold-500);">Rashid K.</b> · Verified Buyer · UAE</div>
+            </div>
+          </div>
+
+          <a href="#" class="tlink" style="align-self:center;">Read all 218 reviews →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Related -->
+<section class="pdp-related">
+  <div class="container">
+    <div class="section-head" style="display:flex;justify-content:space-between;align-items:end;margin-bottom:48px;">
+      <div>
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
+          <span style="font-family:var(--font-serif);font-style:italic;color:var(--gold-500);font-size:22px;">VIII.</span>
+          <span class="t-eyebrow">You May Also Lift</span>
+        </div>
+        <h2 style="font-family:var(--font-display);font-size:clamp(36px,4.4vw,64px);line-height:0.92;text-transform:uppercase;">From the same<br/><em style="font-family:var(--font-serif);font-style:italic;color:var(--gold-500);text-transform:none;">lineage.</em></h2>
+      </div>
+      <a href="shop.html" class="tlink">View Entire Roster →</a>
+    </div>
+
+    <div class="product-grid">
+      <article class="pcard">
+        <div class="pcard__media">
+          <span class="pcard__tag">Bestseller</span>
+          <button class="pcard__wish" aria-label="Save"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-4.6-9-9c-1.2-2.7.2-6 3-6.6 2-.4 3.7.6 4.5 2 .8-1.4 2.5-2.4 4.5-2 2.8.6 4.2 3.9 3 6.6-2 4.4-6 9-6 9Z"/></svg></button>
+          <img src="https://msbelts.com/cdn/shop/files/maxresdefault_6.jpg?crop=center&v=1744061804&width=800" alt="" />
+          <a href="product.html" class="pcard__quick" data-add-cart>+ Add to Cart</a>
+        </div>
+        <div class="pcard__body">
+          <div class="pcard__series">Automated HD · WWE</div>
+          <h3 class="pcard__title">WWE Undisputed Championship</h3>
+          <div class="pcard__specs"><span>15 lb</span><span>24K Plated</span><span>58″</span></div>
+          <div class="pcard__meta"><div class="pcard__price">$369</div><span style="font-size:11px;letter-spacing:.18em;color:var(--gold-500);">In Stock</span></div>
+        </div>
+      </article>
+
+      <article class="pcard">
+        <div class="pcard__media">
+          <span class="pcard__tag pcard__tag--red">Save $121</span>
+          <button class="pcard__wish" aria-label="Save"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-4.6-9-9c-1.2-2.7.2-6 3-6.6 2-.4 3.7.6 4.5 2 .8-1.4 2.5-2.4 4.5-2 2.8.6 4.2 3.9 3 6.6-2 4.4-6 9-6 9Z"/></svg></button>
+          <img src="https://msbelts.com/cdn/shop/files/8e1eb8f4bf2fe9d8119fcbc5353f8b0d.jpg?crop=center&v=1744061804&width=800" alt="" />
+          <a href="product.html" class="pcard__quick" data-add-cart>+ Add to Cart</a>
+        </div>
+        <div class="pcard__body">
+          <div class="pcard__series">CNC Zinc · WWE</div>
+          <h3 class="pcard__title">WWE Cruiser Weight Championship</h3>
+          <div class="pcard__specs"><span>14 lb</span><span>24K Plated</span><span>56″</span></div>
+          <div class="pcard__meta"><div class="pcard__price"><del>$450</del>$329</div><span style="font-size:11px;letter-spacing:.18em;color:var(--gold-500);">In Stock</span></div>
+        </div>
+      </article>
+
+      <article class="pcard">
+        <div class="pcard__media">
+          <span class="pcard__tag">New</span>
+          <button class="pcard__wish" aria-label="Save"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-4.6-9-9c-1.2-2.7.2-6 3-6.6 2-.4 3.7.6 4.5 2 .8-1.4 2.5-2.4 4.5-2 2.8.6 4.2 3.9 3 6.6-2 4.4-6 9-6 9Z"/></svg></button>
+          <img src="https://msbelts.com/cdn/shop/files/9cdbbf841338318bd43165e3d87b7eff.jpg?crop=center&v=1744061803&width=800&height=1000" alt="" />
+          <a href="product.html" class="pcard__quick" data-add-cart>+ Add to Cart</a>
+        </div>
+        <div class="pcard__body">
+          <div class="pcard__series">24K Gold · WCW Legacy</div>
+          <h3 class="pcard__title">NWA World Heavyweight Title</h3>
+          <div class="pcard__specs"><span>15 lb</span><span>24K Plated</span><span>58″</span></div>
+          <div class="pcard__meta"><div class="pcard__price">$399</div><span style="font-size:11px;letter-spacing:.18em;color:var(--gold-500);">In Stock</span></div>
+        </div>
+      </article>
+
+      <article class="pcard">
+        <div class="pcard__media">
+          <span class="pcard__tag">Hall of Fame</span>
+          <button class="pcard__wish" aria-label="Save"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-4.6-9-9c-1.2-2.7.2-6 3-6.6 2-.4 3.7.6 4.5 2 .8-1.4 2.5-2.4 4.5-2 2.8.6 4.2 3.9 3 6.6-2 4.4-6 9-6 9Z"/></svg></button>
+          <img src="https://msbelts.com/cdn/shop/files/maxresdefault_6.jpg?crop=center&v=1744061804&width=800&height=1000" alt="" />
+          <a href="product.html" class="pcard__quick" data-add-cart>+ Add to Cart</a>
+        </div>
+        <div class="pcard__body">
+          <div class="pcard__series">24K Gold · WWF</div>
+          <h3 class="pcard__title">WWF Winged Eagle Heavyweight</h3>
+          <div class="pcard__specs"><span>16 lb</span><span>24K Plated</span><span>60″</span></div>
+          <div class="pcard__meta"><div class="pcard__price">$489</div><span style="font-size:11px;letter-spacing:.18em;color:var(--gold-500);">In Stock</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <div class="footer__brand-text">MS <em>Belts</em></div>
+        <p style="margin-top:18px;color:var(--bone-300);font-size:14px;line-height:1.55;max-width:340px;">
+          MS Creation Intl. Championship-grade replicas and custom titles, forged for the worthy. CNC zinc, 24K gold, hand-stitched leather.
+        </p>
+        <div style="display:flex;gap:10px;margin-top:24px;">
+          <a class="icon-btn" href="https://www.instagram.com/msbelts2/" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+          <a class="icon-btn" href="https://www.facebook.com/profile.php?id=61575006107525" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.7c0-.9.3-1.5 1.5-1.5h1.5v-2.7c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1V10.5H7.5v3h2.6V21h3.4Z"/></svg></a>
+        </div>
+      </div>
+      <div><div class="footer__col-title">Shop</div><ul class="footer__links"><li><a href="shop.html">All Belts</a></li><li><a href="shop.html">CNC Series</a></li><li><a href="shop.html">24K Gold Series</a></li><li><a href="shop.html">Automated HD</a></li><li><a href="builder.html">Custom Builder</a></li></ul></div>
+      <div><div class="footer__col-title">Company</div><ul class="footer__links"><li><a href="about.html">About MS</a></li><li><a href="blog.html">Journal</a></li><li><a href="contact.html">Contact</a></li><li><a href="contact.html">Wholesale</a></li></ul></div>
+      <div><div class="footer__col-title">Support</div><ul class="footer__links"><li><a href="contact.html">Shipping &amp; Returns</a></li><li><a href="contact.html">Sizing &amp; Care</a></li><li><a href="contact.html">Warranty</a></li><li><a href="contact.html">Privacy Policy</a></li></ul></div>
+    </div>
+    <div class="footer__bottom">
+      <div>© 2026 MS Creation Intl. All rights reserved.</div>
+      <div class="footer__pay"><span>Visa</span><span>Mastercard</span><span>Amex</span><span>Apple Pay</span><span>Shop Pay</span></div>
+    </div>
+  </div>
+</footer>
+
+<!-- cart drawer -->
+<div class="cart-overlay" data-cart-overlay></div>
+<aside class="cart-drawer" data-cart-drawer aria-label="Cart">
+  <div class="cart-drawer__head">
+    <span class="cart-drawer__title">Your Cart</span>
+    <button class="icon-btn" data-cart-close aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="cart-drawer__body">
+    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--gold-500)" stroke-width="1"><path d="M5 6h15l-2 11H7L5 6Z"/><path d="M5 6 4 3H2"/></svg>
+    <h3 style="font-family:var(--font-serif);font-style:italic;font-size:26px;">Item added.</h3>
+    <p>Your champion-in-waiting has been added to the cart. This is a design prototype — checkout isn't wired up.</p>
+    <a class="btn btn--gold" href="shop.html">Continue Shopping</a>
+  </div>
+</aside>
+
+<script>
+// Thumb swap
+document.querySelectorAll('.pdp__thumb').forEach((t) => {
+  t.addEventListener('click', () => {
+    document.querySelectorAll('.pdp__thumb').forEach(o => o.classList.remove('is-active'));
+    t.classList.add('is-active');
+    document.getElementById('pdpHero').src = t.dataset.img;
+  });
+});
+
+// Option pills
+document.querySelectorAll('.opt__row').forEach((row) => {
+  row.addEventListener('click', (e) => {
+    const pill = e.target.closest('.opt__pill');
+    if (!pill) return;
+    row.querySelectorAll('.opt__pill').forEach(p => p.classList.remove('is-active'));
+    pill.classList.add('is-active');
+  });
+});
+document.querySelectorAll('.opt__swatch-row').forEach((row) => {
+  row.addEventListener('click', (e) => {
+    const sw = e.target.closest('.opt__swatch');
+    if (!sw) return;
+    row.querySelectorAll('.opt__swatch').forEach(p => p.classList.remove('is-active'));
+    sw.classList.add('is-active');
+    const name = sw.querySelector('.opt__swatch-name').textContent;
+    const lab = row.parentElement.querySelector('.val');
+    if (lab) lab.textContent = name;
+  });
+});
+
+// Qty
+document.querySelectorAll('.pdp__qty button').forEach((b) => {
+  b.addEventListener('click', () => {
+    const input = b.parentElement.querySelector('input');
+    let v = parseInt(input.value, 10) || 1;
+    if (b.textContent === '+') v += 1; else v = Math.max(1, v - 1);
+    input.value = v;
+  });
+});
+
+// Tabs
+document.querySelectorAll('.pdp-tabs__btn').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.pdp-tabs__btn').forEach(b => b.classList.remove('is-active'));
+    btn.classList.add('is-active');
+    document.querySelectorAll('.pdp-tabs__body').forEach(p => p.style.display = 'none');
+    document.querySelector(`[data-tab-panel="${btn.dataset.tab}"]`).style.display = 'grid';
+  });
+});
+</script>
+
+<script src="assets/site.js"></script>
+</body>
+</html>

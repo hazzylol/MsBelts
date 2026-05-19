@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Contact · MS Belts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css" />
+<style>
+.contact-hero {
+  padding: clamp(72px, 9vw, 120px) 0 clamp(40px, 5vw, 64px);
+  border-bottom: 1px solid var(--rule);
+  background: radial-gradient(120% 80% at 50% 0%, #1d160d 0%, #0a0807 60%);
+}
+.contact-hero__inner { max-width: 920px; }
+.contact-hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(48px, 7vw, 116px);
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+.contact-hero h1 em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--gold-500);
+  text-transform: none;
+}
+.contact-hero p {
+  font-size: 17px;
+  color: var(--bone-200);
+  max-width: 600px;
+  line-height: 1.6;
+  margin-top: 24px;
+}
+
+.contact-grid {
+  padding: clamp(48px, 6vw, 80px) 0 clamp(80px, 10vw, 140px);
+}
+.contact-grid__inner {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: clamp(40px, 5vw, 72px);
+  align-items: start;
+}
+
+/* Form */
+.form-card {
+  background: var(--ink-850);
+  border: 1px solid var(--rule-gold);
+  padding: clamp(28px, 4vw, 48px);
+}
+.form-card__head {
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--rule);
+}
+.form-card__kicker {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold-500);
+  margin-bottom: 14px;
+}
+.form-card__title {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 3vw, 40px);
+  line-height: 0.96;
+  text-transform: uppercase;
+}
+.form-card__title em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--gold-500);
+  text-transform: none;
+}
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+.form-grid .full { grid-column: 1 / -1; }
+
+.field { display: flex; flex-direction: column; gap: 8px; }
+.field label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--bone-300);
+}
+.field input, .field textarea, .field select {
+  height: 52px;
+  padding: 0 18px;
+  background: transparent;
+  border: 1px solid var(--rule);
+  color: var(--bone-100);
+  font-family: var(--font-body);
+  font-size: 15px;
+  width: 100%;
+  transition: border-color 0.2s;
+}
+.field textarea {
+  height: 140px;
+  padding: 16px 18px;
+  resize: vertical;
+  font-family: var(--font-body);
+}
+.field input:focus, .field textarea:focus, .field select:focus {
+  outline: none;
+  border-color: var(--gold-500);
+}
+.field input::placeholder, .field textarea::placeholder { color: var(--bone-400); }
+
+.topic-chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.topic-chip {
+  padding: 9px 16px;
+  border: 1px solid var(--rule);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--bone-200);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.topic-chip:hover { border-color: var(--gold-500); color: var(--gold-500); }
+.topic-chip.is-active {
+  background: var(--gold-500);
+  border-color: var(--gold-500);
+  color: var(--ink-900);
+}
+
+/* Side cards */
+.side-cards { display: flex; flex-direction: column; gap: 16px; }
+.side-card {
+  padding: 28px;
+  border: 1px solid var(--rule);
+  background: var(--ink-800);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.side-card__icon {
+  width: 44px; height: 44px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: rgba(212,175,55,0.1);
+  border: 1px solid var(--rule-gold);
+  border-radius: 50%;
+  color: var(--gold-500);
+}
+.side-card__title {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 22px;
+  color: var(--bone-100);
+}
+.side-card__body { font-size: 14px; color: var(--bone-300); line-height: 1.55; }
+.side-card__link {
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-500);
+  font-weight: 600;
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.side-card__link::after { content: "→"; }
+
+/* FAQ */
+.faq {
+  padding: clamp(72px, 9vw, 120px) 0;
+  background: var(--ink-850);
+  border-top: 1px solid var(--rule);
+}
+.faq__head {
+  text-align: center;
+  margin-bottom: clamp(40px, 5vw, 64px);
+}
+.faq__head h2 {
+  font-family: var(--font-display);
+  font-size: clamp(40px, 5vw, 80px);
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+.faq__head h2 em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--gold-500);
+  text-transform: none;
+}
+.faq-list {
+  max-width: 880px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.faq-item {
+  border-top: 1px solid var(--rule);
+}
+.faq-item:last-child { border-bottom: 1px solid var(--rule); }
+.faq-item__q {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 28px 0;
+  cursor: pointer;
+  gap: 32px;
+}
+.faq-item__q h3 {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 22px;
+  color: var(--bone-100);
+  flex: 1;
+}
+.faq-item__plus {
+  width: 36px; height: 36px;
+  border: 1px solid var(--rule-gold);
+  color: var(--gold-500);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 22px;
+  transition: transform 0.3s;
+  flex-shrink: 0;
+}
+.faq-item.is-open .faq-item__plus { transform: rotate(45deg); }
+.faq-item__a {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+}
+.faq-item.is-open .faq-item__a { max-height: 400px; }
+.faq-item__a-inner {
+  padding: 0 0 28px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--bone-300);
+  max-width: 720px;
+}
+
+@media (max-width: 980px) {
+  .contact-grid__inner { grid-template-columns: 1fr; }
+  .form-grid { grid-template-columns: 1fr; }
+}
+
+/* cart drawer */
+.cart-overlay { position: fixed; inset: 0; background: rgba(10,8,7,0.6); backdrop-filter: blur(4px); opacity: 0; pointer-events: none; transition: opacity 0.3s; z-index: 100; }
+.cart-overlay.is-open { opacity: 1; pointer-events: auto; }
+.cart-drawer { position: fixed; top: 0; right: 0; width: min(420px, 90vw); height: 100vh; background: var(--ink-850); border-left: 1px solid var(--rule-gold); transform: translateX(100%); transition: transform 0.4s cubic-bezier(.6,.05,.2,1); z-index: 101; display: flex; flex-direction: column; }
+.cart-drawer.is-open { transform: none; }
+.cart-drawer__head { display: flex; align-items: center; justify-content: space-between; padding: 24px 28px; border-bottom: 1px solid var(--rule); }
+.cart-drawer__title { font-family: var(--font-display); font-size: 22px; letter-spacing: 0.16em; text-transform: uppercase; }
+.cart-drawer__body { flex: 1; padding: 60px 28px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; }
+.cart-drawer__body p { color: var(--bone-300); font-size: 14px; max-width: 280px; }
+</style>
+</head>
+<body>
+
+<div class="announce"><div class="announce__track">
+  <span class="announce__item">Free worldwide shipping over $300</span><span class="announce__dot"></span>
+  <span class="announce__item">Reply within 24 hours · 7 days a week</span><span class="announce__dot"></span>
+  <span class="announce__item">Bulk &amp; promotion pricing available</span><span class="announce__dot"></span>
+  <span class="announce__item">Free worldwide shipping over $300</span><span class="announce__dot"></span>
+  <span class="announce__item">Reply within 24 hours · 7 days a week</span><span class="announce__dot"></span>
+</div></div>
+
+<header class="header">
+  <div class="container header__inner">
+    <nav class="header__nav">
+      <a href="shop.html">Shop</a>
+      <a href="builder.html">Custom Builder</a>
+      <a href="about.html">About</a>
+      <a href="blog.html">Journal</a>
+      <a href="contact.html" class="is-active">Contact</a>
+    </nav>
+    <a class="header__brand" href="index.html"><span class="header__brand-text">MS <em>Belts</em></span></a>
+    <div class="header__tools">
+      <button class="icon-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+      <button class="icon-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg></button>
+      <button class="icon-btn" data-cart-toggle>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 6h15l-2 11H7L5 6Z"/><path d="M5 6 4 3H2"/><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg>
+        <span class="badge" data-cart-count style="display:none;">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<section class="contact-hero">
+  <div class="container contact-hero__inner">
+    <div style="display:inline-flex;gap:12px;color:var(--gold-500);font-size:12px;letter-spacing:.28em;text-transform:uppercase;margin-bottom:24px;align-items:center;">
+      <span style="width:24px;height:1px;background:currentColor;"></span>
+      Reach The Forge · Vol. VI
+    </div>
+    <h1>Tell us<br/>about <em>the title.</em></h1>
+    <p>
+      Tournament bulk orders, custom commissions, sponsorship plates, warranty claims, or just a question — every email is read by a human, usually within a few hours. We answer fastest about belts being built.
+    </p>
+  </div>
+</section>
+
+<section class="contact-grid">
+  <div class="container contact-grid__inner">
+
+    <!-- Form -->
+    <form class="form-card" onsubmit="event.preventDefault(); alert('Message sent — we\\'ll be in touch within 24h.'); this.reset();">
+      <div class="form-card__head">
+        <div class="form-card__kicker">Get In Touch</div>
+        <h2 class="form-card__title">Send us<br/><em>a message.</em></h2>
+      </div>
+
+      <div class="field" style="margin-bottom:22px;">
+        <label>What's this about?</label>
+        <div class="topic-chips">
+          <button type="button" class="topic-chip is-active">Custom order</button>
+          <button type="button" class="topic-chip">Stock belt question</button>
+          <button type="button" class="topic-chip">Bulk / Wholesale</button>
+          <button type="button" class="topic-chip">Sponsorship plates</button>
+          <button type="button" class="topic-chip">Warranty / Repair</button>
+          <button type="button" class="topic-chip">Press</button>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="fn">First name</label>
+          <input id="fn" type="text" placeholder="John" required />
+        </div>
+        <div class="field">
+          <label for="ln">Last name</label>
+          <input id="ln" type="text" placeholder="Cena" required />
+        </div>
+        <div class="field">
+          <label for="em">Email</label>
+          <input id="em" type="email" placeholder="champion@example.com" required />
+        </div>
+        <div class="field">
+          <label for="ph">Phone (optional)</label>
+          <input id="ph" type="tel" placeholder="+1 555 0123" />
+        </div>
+        <div class="field full">
+          <label for="ord">Order # or product (if applicable)</label>
+          <input id="ord" type="text" placeholder="e.g. MS-2840 · WWE Big Gold World Heavyweight" />
+        </div>
+        <div class="field full">
+          <label for="msg">Your message</label>
+          <textarea id="msg" placeholder="Tell us about the belt you have in mind. Logo files, references, deadlines, and quantities are helpful." required></textarea>
+        </div>
+        <div class="field full" style="display:flex;flex-direction:row;align-items:center;gap:14px;">
+          <label style="display:flex;align-items:center;gap:10px;color:var(--bone-200);font-size:13px;letter-spacing:0;text-transform:none;font-weight:400;cursor:pointer;">
+            <input type="checkbox" checked style="width:16px;height:16px;accent-color:var(--gold-500);"/>
+            Send me a 3D mockup before any plates are cut
+          </label>
+        </div>
+        <div class="full" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;">
+          <button class="btn btn--gold btn--lg btn--arrow">Send Message</button>
+          <span style="font-size:12px;color:var(--bone-400);letter-spacing:.04em;">By submitting you agree to our Privacy Policy.</span>
+        </div>
+      </div>
+    </form>
+
+    <!-- Side cards -->
+    <div class="side-cards">
+      <div class="side-card">
+        <div class="side-card__icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6h18v12H3z"/><path d="m3 7 9 7 9-7"/></svg>
+        </div>
+        <div class="side-card__title">Email the forge</div>
+        <div class="side-card__body">For custom commissions, bulk orders, and anything that needs a real conversation.</div>
+        <a class="side-card__link" href="mailto:hello@msbelts.com">hello@msbelts.com</a>
+      </div>
+
+      <div class="side-card">
+        <div class="side-card__icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7a2 2 0 0 1 1.72 2.03Z"/></svg>
+        </div>
+        <div class="side-card__title">WhatsApp the workshop</div>
+        <div class="side-card__body">Quick questions, status updates on a build in progress, photo references.</div>
+        <a class="side-card__link" href="#">+92 300 123 4567</a>
+      </div>
+
+      <div class="side-card">
+        <div class="side-card__icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2C8 2 5 5 5 9c0 5 7 13 7 13s7-8 7-13c0-4-3-7-7-7Z"/><circle cx="12" cy="9" r="2.5"/></svg>
+        </div>
+        <div class="side-card__title">The workshop</div>
+        <div class="side-card__body">MS Creation Intl.<br/>Sialkot Industrial Estate<br/>Sialkot, Punjab · Pakistan</div>
+        <a class="side-card__link" href="#">View on map</a>
+      </div>
+
+      <div class="side-card" style="background:rgba(212,175,55,0.06);border-color:var(--rule-gold);">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <span style="font-family:var(--font-display);font-size:32px;color:var(--gold-500);">⏱</span>
+          <div class="side-card__title" style="margin:0;">Response time</div>
+        </div>
+        <div class="side-card__body">
+          <b style="color:var(--gold-500);">Within 24 hours</b> · 7 days a week<br/>
+          Builds in progress reply faster — usually same-day.
+        </div>
+      </div>
+
+      <div class="side-card">
+        <div style="display:flex;gap:10px;">
+          <a class="icon-btn" href="https://www.instagram.com/msbelts2/" style="border:1px solid var(--rule-gold);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+          <a class="icon-btn" href="https://www.facebook.com/profile.php?id=61575006107525" style="border:1px solid var(--rule-gold);"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.7c0-.9.3-1.5 1.5-1.5h1.5v-2.7c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1V10.5H7.5v3h2.6V21h3.4Z"/></svg></a>
+        </div>
+        <div class="side-card__title" style="margin-top:8px;">Slide into the DMs</div>
+        <div class="side-card__body">We post every new build, restock, and behind-the-forge story on Instagram first.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="container">
+    <div class="faq__head">
+      <span class="t-eyebrow">Before You Ask · Vol. VII</span>
+      <h2 style="margin-top:18px;">Frequently asked<br/><em>by champions.</em></h2>
+    </div>
+
+    <div class="faq-list" id="faqList">
+      <div class="faq-item is-open">
+        <div class="faq-item__q"><h3>Do you offer custom championship belts?</h3><span class="faq-item__plus">+</span></div>
+        <div class="faq-item__a"><div class="faq-item__a-inner">Yes — fully customized belts are our specialty. You can configure the base series, plate finish, medallion, side plates, leather color, and engraving in the <a href="builder.html" style="color:var(--gold-500);border-bottom:1px solid var(--rule-gold);">Custom Builder</a>, or send us your own design references via email. We render a 3D mockup before cutting any metal.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-item__q"><h3>What materials are used in your belts?</h3><span class="faq-item__plus">+</span></div>
+        <div class="faq-item__a"><div class="faq-item__a-inner">CNC-machined solid zinc plates, electroplated in real 24-karat gold (or polished nickel / antique bronze if you prefer). Top-grain leather, dyed to order. Bonded nylon thread for stitching, 277 tex. Fired enamel for color insets. Brass snaps.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-item__q"><h3>How long does production take?</h3><span class="faq-item__plus">+</span></div>
+        <div class="faq-item__a"><div class="faq-item__a-inner">In-stock belts ship in 7–10 business days. Custom commissions take 4 weeks from approval of the 3D mockup. Tracked, insured worldwide.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-item__q"><h3>Can I get a logo or name engraved on the belt?</h3><span class="faq-item__plus">+</span></div>
+        <div class="faq-item__a"><div class="faq-item__a-inner">Yes. Names and short text are hand-engraved on a brass nameplate ($39). Logos can be CNC-cut as the center medallion ($85+, depending on complexity). Vector files are preferred but we'll redraw a clean version if you only have a raster.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-item__q"><h3>Do you offer bulk pricing?</h3><span class="faq-item__plus">+</span></div>
+        <div class="faq-item__a"><div class="faq-item__a-inner">Yes — tournament organizers, indie wrestling promotions, gyms, and corporate gifting all get tiered pricing starting at 3 belts. Email <b style="color:var(--gold-500);">wholesale@msbelts.com</b> with quantity, deadline, and design.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-item__q"><h3>What's your return policy?</h3><span class="faq-item__plus">+</span></div>
+        <div class="faq-item__a"><div class="faq-item__a-inner">30-day returns on uncustomized stock belts in original condition. Custom and engraved orders are final sale — but we'll repair anything we made for as long as we exist. If a plate cracks or the strap fails, it comes home.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-item__q"><h3>Do you ship internationally?</h3><span class="faq-item__plus">+</span></div>
+        <div class="faq-item__a"><div class="faq-item__a-inner">We've shipped to over 100 countries. Standard tracked &amp; insured. Free over $300 to most destinations. Duties &amp; import taxes are the buyer's responsibility.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <div class="footer__brand-text">MS <em>Belts</em></div>
+        <p style="margin-top:18px;color:var(--bone-300);font-size:14px;line-height:1.55;max-width:340px;">MS Creation Intl. Championship-grade replicas and custom titles, forged for the worthy. CNC zinc, 24K gold, hand-stitched leather.</p>
+        <div style="display:flex;gap:10px;margin-top:24px;">
+          <a class="icon-btn" href="https://www.instagram.com/msbelts2/"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+          <a class="icon-btn" href="https://www.facebook.com/profile.php?id=61575006107525"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.7c0-.9.3-1.5 1.5-1.5h1.5v-2.7c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1V10.5H7.5v3h2.6V21h3.4Z"/></svg></a>
+        </div>
+      </div>
+      <div><div class="footer__col-title">Shop</div><ul class="footer__links"><li><a href="shop.html">All Belts</a></li><li><a href="shop.html">CNC Series</a></li><li><a href="shop.html">24K Gold Series</a></li><li><a href="shop.html">Automated HD</a></li><li><a href="builder.html">Custom Builder</a></li></ul></div>
+      <div><div class="footer__col-title">Company</div><ul class="footer__links"><li><a href="about.html">About MS</a></li><li><a href="blog.html">Journal</a></li><li><a href="contact.html">Contact</a></li><li><a href="contact.html">Wholesale</a></li></ul></div>
+      <div><div class="footer__col-title">Support</div><ul class="footer__links"><li><a href="contact.html">Shipping &amp; Returns</a></li><li><a href="contact.html">Sizing &amp; Care</a></li><li><a href="contact.html">Warranty</a></li><li><a href="contact.html">Privacy Policy</a></li></ul></div>
+    </div>
+    <div class="footer__bottom">
+      <div>© 2026 MS Creation Intl. All rights reserved.</div>
+      <div class="footer__pay"><span>Visa</span><span>Mastercard</span><span>Amex</span><span>Apple Pay</span><span>Shop Pay</span></div>
+    </div>
+  </div>
+</footer>
+
+<!-- cart drawer -->
+<div class="cart-overlay" data-cart-overlay></div>
+<aside class="cart-drawer" data-cart-drawer>
+  <div class="cart-drawer__head"><span class="cart-drawer__title">Your Cart</span><button class="icon-btn" data-cart-close><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="cart-drawer__body"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--gold-500)" stroke-width="1"><path d="M5 6h15l-2 11H7L5 6Z"/><path d="M5 6 4 3H2"/></svg><h3 style="font-family:var(--font-serif);font-style:italic;font-size:26px;">Cart is empty.</h3><p>Add a belt to see it here.</p><a class="btn btn--gold" href="shop.html">Browse the Roster</a></div>
+</aside>
+
+<script>
+// FAQ
+document.querySelectorAll('.faq-item__q').forEach((q) => {
+  q.addEventListener('click', () => q.parentElement.classList.toggle('is-open'));
+});
+// Topic chips
+document.querySelectorAll('.topic-chip').forEach((c) => {
+  c.addEventListener('click', () => {
+    c.parentElement.querySelectorAll('.topic-chip').forEach(o => o.classList.remove('is-active'));
+    c.classList.add('is-active');
+  });
+});
+</script>
+
+<script src="assets/site.js"></script>
+</body>
+</html>

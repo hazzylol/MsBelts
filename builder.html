@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Custom Belt Builder · MS Belts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Cinzel:wght@400;700&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css" />
+
+<style>
+/* ============================================================
+   BUILDER
+   ============================================================ */
+.builder-hero {
+  padding: clamp(64px, 8vw, 100px) 0 clamp(40px, 5vw, 64px);
+  border-bottom: 1px solid var(--rule);
+  background: radial-gradient(120% 80% at 50% 0%, #1d160d 0%, #0a0807 60%);
+}
+.builder-hero__inner {
+  max-width: 920px;
+  text-align: center;
+  margin: 0 auto;
+}
+.builder-hero__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--gold-500);
+  font-size: 12px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+.builder-hero__title {
+  font-family: var(--font-display);
+  font-size: clamp(48px, 7vw, 120px);
+  line-height: 0.9;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+.builder-hero__title em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--gold-500);
+  text-transform: none;
+}
+.builder-hero__sub {
+  font-size: 17px;
+  color: var(--bone-200);
+  max-width: 620px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+.builder-hero__steps {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 40px;
+  flex-wrap: wrap;
+}
+.builder-hero__step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border: 1px solid var(--rule);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--bone-300);
+}
+.builder-hero__step.is-active {
+  border-color: var(--gold-500);
+  background: rgba(212,175,55,0.08);
+  color: var(--gold-500);
+}
+.builder-hero__step b {
+  font-family: var(--font-display);
+  font-size: 16px;
+  color: var(--gold-500);
+  letter-spacing: 0.04em;
+  font-weight: 400;
+}
+
+/* Builder workspace */
+.builder-ws {
+  padding: clamp(40px, 5vw, 64px) 0 clamp(72px, 9vw, 120px);
+}
+.builder-ws__inner {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: clamp(40px, 5vw, 72px);
+  align-items: start;
+}
+
+/* Live preview */
+.preview {
+  position: sticky;
+  top: 100px;
+  background: linear-gradient(180deg, #1d160d 0%, #0a0807 100%);
+  border: 1px solid var(--rule-gold);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.preview__stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16/10;
+  background: radial-gradient(closest-side, rgba(212,175,55,0.18), transparent 75%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.preview__belt-svg {
+  width: 92%;
+  height: auto;
+}
+.preview__caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 20px;
+  border-top: 1px solid var(--rule);
+}
+.preview__caption-label {
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--bone-400);
+  margin-bottom: 4px;
+}
+.preview__caption-name {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 22px;
+  color: var(--bone-100);
+}
+.preview__caption-price {
+  text-align: right;
+}
+.preview__caption-price small {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--bone-400);
+}
+.preview__caption-price strong {
+  font-family: var(--font-display);
+  font-size: 32px;
+  color: var(--gold-500);
+  letter-spacing: 0.04em;
+}
+
+.preview__viewbar {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+}
+.preview__viewbar button {
+  padding: 8px 14px;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--bone-300);
+  border: 1px solid var(--rule);
+  transition: all 0.2s;
+}
+.preview__viewbar button.is-active {
+  border-color: var(--gold-500);
+  color: var(--gold-500);
+  background: rgba(212,175,55,0.06);
+}
+
+/* Configurator side */
+.config {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.cfg {
+  border: 1px solid var(--rule);
+  background: var(--ink-800);
+  overflow: hidden;
+}
+.cfg__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--rule);
+  background: var(--ink-850);
+}
+.cfg__head-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.cfg__head-num {
+  font-family: var(--font-display);
+  font-size: 22px;
+  color: var(--gold-500);
+  letter-spacing: 0.04em;
+}
+.cfg__head-title {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 22px;
+  color: var(--bone-100);
+}
+.cfg__head-val {
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-500);
+}
+.cfg__body {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.cfg__row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+.cfg__option {
+  text-align: left;
+  padding: 16px 18px;
+  border: 1px solid var(--rule);
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: all 0.2s;
+  color: inherit;
+}
+.cfg__option:hover { border-color: var(--rule-gold); }
+.cfg__option.is-active {
+  border-color: var(--gold-500);
+  background: rgba(212,175,55,0.06);
+}
+.cfg__option-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.cfg__option-name {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 18px;
+  color: var(--bone-100);
+}
+.cfg__option-price {
+  font-family: var(--font-display);
+  font-size: 16px;
+  color: var(--gold-500);
+  letter-spacing: 0.04em;
+}
+.cfg__option-desc {
+  font-size: 12px;
+  color: var(--bone-300);
+  line-height: 1.4;
+}
+
+.cfg__swatches {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.cfg__swatch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  padding: 8px;
+  border: 1px solid var(--rule);
+  transition: border-color 0.2s;
+}
+.cfg__swatch:hover { border-color: var(--rule-gold); }
+.cfg__swatch.is-active { border-color: var(--gold-500); }
+.cfg__swatch-dot {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+}
+.cfg__swatch-name {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--bone-300);
+}
+
+.cfg__input {
+  width: 100%;
+  height: 48px;
+  padding: 0 18px;
+  background: transparent;
+  border: 1px solid var(--rule-gold);
+  color: var(--bone-100);
+  font-family: var(--font-body);
+  font-size: 14px;
+  letter-spacing: 0.04em;
+}
+.cfg__input:focus { outline: 1px solid var(--gold-500); border-color: var(--gold-500); }
+
+.cfg__hint {
+  font-size: 11px;
+  color: var(--bone-400);
+  letter-spacing: 0.06em;
+}
+
+/* Summary card */
+.summary {
+  background: var(--ink-850);
+  border: 1px solid var(--rule-gold);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.summary h3 {
+  font-family: var(--font-display);
+  font-size: 28px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.summary h3 em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--gold-500);
+  text-transform: none;
+}
+.summary__rows {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.summary__row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+}
+.summary__row span:first-child { color: var(--bone-300); }
+.summary__row span:last-child { color: var(--bone-100); font-family: var(--font-serif); font-style: italic; }
+.summary__total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-top: 18px;
+  border-top: 1px solid var(--rule-gold);
+}
+.summary__total-label {
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--bone-300);
+}
+.summary__total-val {
+  font-family: var(--font-display);
+  font-size: 44px;
+  color: var(--gold-500);
+  letter-spacing: 0.02em;
+}
+
+@media (max-width: 980px) {
+  .builder-ws__inner { grid-template-columns: 1fr; }
+  .preview { position: static; }
+  .cfg__swatches { grid-template-columns: repeat(3, 1fr); }
+  .cfg__row { grid-template-columns: 1fr; }
+}
+
+/* cart drawer */
+.cart-overlay { position: fixed; inset: 0; background: rgba(10,8,7,0.6); backdrop-filter: blur(4px); opacity: 0; pointer-events: none; transition: opacity 0.3s; z-index: 100; }
+.cart-overlay.is-open { opacity: 1; pointer-events: auto; }
+.cart-drawer { position: fixed; top: 0; right: 0; width: min(420px, 90vw); height: 100vh; background: var(--ink-850); border-left: 1px solid var(--rule-gold); transform: translateX(100%); transition: transform 0.4s cubic-bezier(.6,.05,.2,1); z-index: 101; display: flex; flex-direction: column; }
+.cart-drawer.is-open { transform: none; }
+.cart-drawer__head { display: flex; align-items: center; justify-content: space-between; padding: 24px 28px; border-bottom: 1px solid var(--rule); }
+.cart-drawer__title { font-family: var(--font-display); font-size: 22px; letter-spacing: 0.16em; text-transform: uppercase; }
+.cart-drawer__body { flex: 1; padding: 60px 28px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; }
+.cart-drawer__body p { color: var(--bone-300); font-size: 14px; max-width: 280px; }
+
+.belt-engrave-text { font-family: 'Cinzel', serif; }
+</style>
+</head>
+
+<body>
+
+<div class="announce">
+  <div class="announce__track">
+    <span class="announce__item">Free worldwide shipping over $300</span><span class="announce__dot"></span>
+    <span class="announce__item">Custom belts now booking 4-week turnaround</span><span class="announce__dot"></span>
+    <span class="announce__item">Free worldwide shipping over $300</span><span class="announce__dot"></span>
+    <span class="announce__item">Custom belts now booking 4-week turnaround</span><span class="announce__dot"></span>
+  </div>
+</div>
+
+<header class="header">
+  <div class="container header__inner">
+    <nav class="header__nav">
+      <a href="shop.html">Shop</a>
+      <a href="builder.html" class="is-active">Custom Builder</a>
+      <a href="about.html">About</a>
+      <a href="blog.html">Journal</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <a class="header__brand" href="index.html"><span class="header__brand-text">MS <em>Belts</em></span></a>
+    <div class="header__tools">
+      <button class="icon-btn" aria-label="Search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+      <button class="icon-btn" aria-label="Account"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg></button>
+      <button class="icon-btn" aria-label="Cart" data-cart-toggle>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 6h15l-2 11H7L5 6Z"/><path d="M5 6 4 3H2"/><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg>
+        <span class="badge" data-cart-count style="display:none;">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- builder hero -->
+<section class="builder-hero">
+  <div class="container builder-hero__inner">
+    <div class="builder-hero__kicker">
+      <span style="width:24px;height:1px;background:currentColor;"></span>
+      The Forge · Vol. V
+      <span style="width:24px;height:1px;background:currentColor;"></span>
+    </div>
+    <h1 class="builder-hero__title">Forge your own<br/><em>championship.</em></h1>
+    <p class="builder-hero__sub">
+      A blank plate is a future title. Configure every element of your belt — the
+      base, the plates, the medallion, the leather, the name on the strap — and
+      we'll send you a 3D mockup within 48 hours. Production starts on your approval.
+    </p>
+    <div class="builder-hero__steps">
+      <div class="builder-hero__step is-active"><b>01</b> Base Series</div>
+      <div class="builder-hero__step"><b>02</b> Plate Finish</div>
+      <div class="builder-hero__step"><b>03</b> Medallion</div>
+      <div class="builder-hero__step"><b>04</b> Leather</div>
+      <div class="builder-hero__step"><b>05</b> Engraving</div>
+      <div class="builder-hero__step"><b>06</b> Review</div>
+    </div>
+  </div>
+</section>
+
+<!-- workspace -->
+<section class="builder-ws">
+  <div class="container builder-ws__inner">
+
+    <!-- Live preview -->
+    <div class="preview">
+      <div class="preview__stage">
+        <!-- Live SVG belt -->
+        <svg class="preview__belt-svg" viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="goldX" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0%" stop-color="#f5d76e"/>
+              <stop offset="50%" stop-color="#d4af37"/>
+              <stop offset="100%" stop-color="#8b6914"/>
+            </linearGradient>
+            <linearGradient id="silverX" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0%" stop-color="#e8e8e8"/>
+              <stop offset="50%" stop-color="#b8b8b8"/>
+              <stop offset="100%" stop-color="#888"/>
+            </linearGradient>
+            <linearGradient id="bronzeX" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0%" stop-color="#d4a373"/>
+              <stop offset="50%" stop-color="#a06a37"/>
+              <stop offset="100%" stop-color="#5a3818"/>
+            </linearGradient>
+            <radialGradient id="centerGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="rgba(245,239,226,0.4)"/>
+              <stop offset="100%" stop-color="rgba(212,175,55,0)"/>
+            </radialGradient>
+            <filter id="softshadow" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur in="SourceAlpha" stdDeviation="6"/>
+              <feOffset dx="0" dy="3"/>
+              <feComposite in2="SourceAlpha" operator="arithmetic" k2="-1" k3="1"/>
+              <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.5 0"/>
+            </filter>
+          </defs>
+
+          <!-- leather strap -->
+          <rect id="strap" x="40" y="190" width="720" height="120" fill="#1a1a1a" rx="4"/>
+          <!-- stitching -->
+          <rect x="56" y="206" width="688" height="88" fill="none" stroke="url(#goldX)" stroke-width="0.8" stroke-dasharray="4 4" opacity="0.7"/>
+
+          <!-- center plate -->
+          <g id="centerPlate">
+            <ellipse cx="400" cy="250" rx="170" ry="120" fill="url(#goldX)"/>
+            <ellipse cx="400" cy="250" rx="160" ry="110" fill="#1a1410"/>
+            <ellipse cx="400" cy="250" rx="150" ry="100" fill="url(#centerGlow)" opacity="0.4"/>
+            <ellipse cx="400" cy="250" rx="150" ry="100" fill="none" stroke="url(#goldX)" stroke-width="1.5"/>
+            <!-- inner medallion -->
+            <circle id="medallion" cx="400" cy="250" r="68" fill="url(#goldX)" opacity="0.95"/>
+            <circle cx="400" cy="250" r="62" fill="#1a1410"/>
+            <circle cx="400" cy="250" r="56" fill="none" stroke="url(#goldX)" stroke-width="0.8"/>
+            <!-- engraved text -->
+            <text id="topText" x="400" y="222" text-anchor="middle" class="belt-engrave-text" font-size="14" fill="url(#goldX)" letter-spacing="3">WORLD</text>
+            <text id="bottomText" x="400" y="290" text-anchor="middle" class="belt-engrave-text" font-size="11" fill="url(#goldX)" letter-spacing="2.5">CHAMPION</text>
+
+            <!-- decorative laurel arcs -->
+            <path d="M 290 250 Q 290 180 360 170" stroke="url(#goldX)" stroke-width="1.5" fill="none" opacity="0.6"/>
+            <path d="M 510 250 Q 510 180 440 170" stroke="url(#goldX)" stroke-width="1.5" fill="none" opacity="0.6"/>
+            <path d="M 290 250 Q 290 320 360 330" stroke="url(#goldX)" stroke-width="1.5" fill="none" opacity="0.6"/>
+            <path d="M 510 250 Q 510 320 440 330" stroke="url(#goldX)" stroke-width="1.5" fill="none" opacity="0.6"/>
+          </g>
+
+          <!-- side plates -->
+          <g id="sidePlates">
+            <rect x="120" y="216" width="100" height="68" fill="url(#goldX)" opacity="0.95"/>
+            <rect x="126" y="222" width="88" height="56" fill="#1a1410"/>
+            <text x="170" y="256" text-anchor="middle" font-family="Anton" font-size="12" fill="url(#goldX)" letter-spacing="2">★</text>
+
+            <rect x="580" y="216" width="100" height="68" fill="url(#goldX)" opacity="0.95"/>
+            <rect x="586" y="222" width="88" height="56" fill="#1a1410"/>
+            <text x="630" y="256" text-anchor="middle" font-family="Anton" font-size="12" fill="url(#goldX)" letter-spacing="2">★</text>
+          </g>
+
+          <!-- snap studs on strap -->
+          <circle cx="60" cy="250" r="4" fill="url(#goldX)"/>
+          <circle cx="740" cy="250" r="4" fill="url(#goldX)"/>
+
+          <!-- nameplate engraving (custom) -->
+          <text id="namePlateText" x="400" y="345" text-anchor="middle" font-family="Instrument Serif" font-style="italic" font-size="22" fill="url(#goldX)" opacity="0"></text>
+        </svg>
+      </div>
+
+      <div class="preview__viewbar">
+        <button class="is-active">Front</button>
+        <button>3/4 View</button>
+        <button>Detail</button>
+        <button>Strap</button>
+      </div>
+
+      <div class="preview__caption">
+        <div>
+          <div class="preview__caption-label">Your Custom Title</div>
+          <div class="preview__caption-name" id="captionName">Untitled Champion</div>
+        </div>
+        <div class="preview__caption-price">
+          <small>Total</small>
+          <strong id="captionPrice">$429</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- Configurator -->
+    <div class="config">
+
+      <!-- 1. Base series -->
+      <div class="cfg">
+        <div class="cfg__head">
+          <div class="cfg__head-left">
+            <span class="cfg__head-num">01.</span>
+            <span class="cfg__head-title">Choose your base series</span>
+          </div>
+          <span class="cfg__head-val" data-val="series">CNC Zinc</span>
+        </div>
+        <div class="cfg__body">
+          <div class="cfg__row" data-group="series">
+            <button class="cfg__option is-active" data-val="CNC Zinc" data-price="0">
+              <div class="cfg__option-top">
+                <span class="cfg__option-name">CNC Zinc</span>
+                <span class="cfg__option-price">Base</span>
+              </div>
+              <div class="cfg__option-desc">Solid zinc CNC-cut plates · ±0.5 mm tolerance · 12-16 lb</div>
+            </button>
+            <button class="cfg__option" data-val="Automated HD" data-price="-80">
+              <div class="cfg__option-top">
+                <span class="cfg__option-name">Automated HD</span>
+                <span class="cfg__option-price">− $80</span>
+              </div>
+              <div class="cfg__option-desc">High-detail die-cast · gallery-grade finish · 10-14 lb</div>
+            </button>
+            <button class="cfg__option" data-val="24K Gold" data-price="+120">
+              <div class="cfg__option-top">
+                <span class="cfg__option-name">24K Gold</span>
+                <span class="cfg__option-price">+ $120</span>
+              </div>
+              <div class="cfg__option-desc">Premium 24K electroplate · hand-polished · 14-16 lb</div>
+            </button>
+            <button class="cfg__option" data-val="SD Series" data-price="-150">
+              <div class="cfg__option-top">
+                <span class="cfg__option-name">SD Series</span>
+                <span class="cfg__option-price">− $150</span>
+              </div>
+              <div class="cfg__option-desc">Entry-level cast · TV-style replica · 8-10 lb</div>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Plate finish -->
+      <div class="cfg">
+        <div class="cfg__head">
+          <div class="cfg__head-left">
+            <span class="cfg__head-num">02.</span>
+            <span class="cfg__head-title">Plate finish</span>
+          </div>
+          <span class="cfg__head-val" data-val="finish">24K Gold</span>
+        </div>
+        <div class="cfg__body">
+          <div class="cfg__row" data-group="finish">
+            <button class="cfg__option is-active" data-val="24K Gold" data-finish="gold" data-price="0">
+              <div class="cfg__option-top">
+                <span class="cfg__option-name">24K Gold</span>
+                <span class="cfg__option-price">Included</span>
+              </div>
+              <div class="cfg__option-desc">Real 24-karat electroplate · warm tone</div>
+            </button>
+            <button class="cfg__option" data-val="Polished Silver" data-finish="silver" data-price="-20">
+              <div class="cfg__option-top">
+                <span class="cfg__option-name">Polished Silver</span>
+                <span class="cfg__option-price">− $20</span>
+              </div>
+              <div class="cfg__option-desc">Mirror-finish nickel · cool tone</div>
+            </button>
+            <button class="cfg__option" data-val="Antique Bronze" data-finish="bronze" data-price="+30">
+              <div class="cfg__option-top">
+                <span class="cfg__option-name">Antique Bronze</span>
+                <span class="cfg__option-price">+ $30</span>
+              </div>
+              <div class="cfg__option-desc">Burnished bronze · vintage character</div>
+            </button>
+            <button class="cfg__option" data-val="Two-Tone" data-finish="twotone" data-price="+60">
+              <div class="cfg__option-top">
+                <span class="cfg__option-name">Two-Tone</span>
+                <span class="cfg__option-price">+ $60</span>
+              </div>
+              <div class="cfg__option-desc">Gold center · silver side plates</div>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Medallion design -->
+      <div class="cfg">
+        <div class="cfg__head">
+          <div class="cfg__head-left">
+            <span class="cfg__head-num">03.</span>
+            <span class="cfg__head-title">Center medallion</span>
+          </div>
+          <span class="cfg__head-val" data-val="medallion">World Globe</span>
+        </div>
+        <div class="cfg__body">
+          <div class="cfg__row" data-group="medallion">
+            <button class="cfg__option is-active" data-val="World Globe" data-top="WORLD" data-bottom="CHAMPION" data-price="0">
+              <div class="cfg__option-top"><span class="cfg__option-name">World Globe</span><span class="cfg__option-price">Included</span></div>
+              <div class="cfg__option-desc">Classic globe with continents · enamel-fired</div>
+            </button>
+            <button class="cfg__option" data-val="Winged Eagle" data-top="WINGED" data-bottom="EAGLE" data-price="+40">
+              <div class="cfg__option-top"><span class="cfg__option-name">Winged Eagle</span><span class="cfg__option-price">+ $40</span></div>
+              <div class="cfg__option-desc">WWF-era spread eagle · raised relief</div>
+            </button>
+            <button class="cfg__option" data-val="Spinner" data-top="SPIN" data-bottom="CHAMP" data-price="+60">
+              <div class="cfg__option-top"><span class="cfg__option-name">Spinner</span><span class="cfg__option-price">+ $60</span></div>
+              <div class="cfg__option-desc">Rotating center · ball-bearing motion</div>
+            </button>
+            <button class="cfg__option" data-val="Custom Logo" data-top="YOUR" data-bottom="LOGO" data-price="+85">
+              <div class="cfg__option-top"><span class="cfg__option-name">Custom Logo</span><span class="cfg__option-price">+ $85</span></div>
+              <div class="cfg__option-desc">Send us your logo · CNC-cut original</div>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Leather color -->
+      <div class="cfg">
+        <div class="cfg__head">
+          <div class="cfg__head-left">
+            <span class="cfg__head-num">04.</span>
+            <span class="cfg__head-title">Leather strap</span>
+          </div>
+          <span class="cfg__head-val" data-val="leather">Midnight Black</span>
+        </div>
+        <div class="cfg__body">
+          <div class="cfg__swatches" data-group="leather">
+            <div class="cfg__swatch is-active" data-val="Midnight Black" data-color="#1a1a1a"><span class="cfg__swatch-dot" style="background:#1a1a1a;"></span><span class="cfg__swatch-name">Black</span></div>
+            <div class="cfg__swatch" data-val="Blood" data-color="#6e0505"><span class="cfg__swatch-dot" style="background:#6e0505;"></span><span class="cfg__swatch-name">Blood</span></div>
+            <div class="cfg__swatch" data-val="Cognac" data-color="#4a2c12"><span class="cfg__swatch-dot" style="background:#4a2c12;"></span><span class="cfg__swatch-name">Cognac</span></div>
+            <div class="cfg__swatch" data-val="Navy" data-color="#1d3b6e"><span class="cfg__swatch-dot" style="background:#1d3b6e;"></span><span class="cfg__swatch-name">Navy</span></div>
+            <div class="cfg__swatch" data-val="Tan" data-color="#7a5a2a"><span class="cfg__swatch-dot" style="background:#7a5a2a;"></span><span class="cfg__swatch-name">Tan</span></div>
+            <div class="cfg__swatch" data-val="Bone" data-color="#e8dfc8"><span class="cfg__swatch-dot" style="background:#e8dfc8;"></span><span class="cfg__swatch-name">Bone</span></div>
+            <div class="cfg__swatch" data-val="Emerald" data-color="#0d4a2c"><span class="cfg__swatch-dot" style="background:#0d4a2c;"></span><span class="cfg__swatch-name">Emerald</span></div>
+            <div class="cfg__swatch" data-val="Oxblood" data-color="#4a0303"><span class="cfg__swatch-dot" style="background:#4a0303;"></span><span class="cfg__swatch-name">Oxblood</span></div>
+          </div>
+          <p class="cfg__hint">Top-grain leather · hand-stitched bonded nylon thread · dyed to order</p>
+        </div>
+      </div>
+
+      <!-- 5. Engraving -->
+      <div class="cfg">
+        <div class="cfg__head">
+          <div class="cfg__head-left">
+            <span class="cfg__head-num">05.</span>
+            <span class="cfg__head-title">Nameplate engraving</span>
+          </div>
+          <span class="cfg__head-val" data-val="engraving">Optional</span>
+        </div>
+        <div class="cfg__body">
+          <input type="text" class="cfg__input" id="engraveInput" placeholder="The champion's name…" maxlength="22" />
+          <p class="cfg__hint">Hand-engraved on a brass nameplate · Max 22 characters · + $39 when used</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--bone-300);">
+            <span>Suggestions:</span>
+            <button class="cfg__chip-suggest" style="color:var(--gold-500);cursor:pointer;" onclick="document.getElementById('engraveInput').value='Champion of the World';document.getElementById('engraveInput').dispatchEvent(new Event('input'));">Champion of the World</button>
+            <button class="cfg__chip-suggest" style="color:var(--gold-500);cursor:pointer;" onclick="document.getElementById('engraveInput').value='The Greatest of All Time';document.getElementById('engraveInput').dispatchEvent(new Event('input'));">The Greatest of All Time</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. Side plate count -->
+      <div class="cfg">
+        <div class="cfg__head">
+          <div class="cfg__head-left">
+            <span class="cfg__head-num">06.</span>
+            <span class="cfg__head-title">Side plates</span>
+          </div>
+          <span class="cfg__head-val" data-val="sides">2 plates</span>
+        </div>
+        <div class="cfg__body">
+          <div class="cfg__row" data-group="sides">
+            <button class="cfg__option" data-val="0 plates" data-sides="0" data-price="-40">
+              <div class="cfg__option-top"><span class="cfg__option-name">No side plates</span><span class="cfg__option-price">− $40</span></div>
+              <div class="cfg__option-desc">Single-plate minimalist build</div>
+            </button>
+            <button class="cfg__option is-active" data-val="2 plates" data-sides="2" data-price="0">
+              <div class="cfg__option-top"><span class="cfg__option-name">2 side plates</span><span class="cfg__option-price">Included</span></div>
+              <div class="cfg__option-desc">Standard wrestling configuration</div>
+            </button>
+            <button class="cfg__option" data-val="4 plates" data-sides="4" data-price="+60">
+              <div class="cfg__option-top"><span class="cfg__option-name">4 side plates</span><span class="cfg__option-price">+ $60</span></div>
+              <div class="cfg__option-desc">Big Gold-era layout</div>
+            </button>
+            <button class="cfg__option" data-val="6 plates" data-sides="6" data-price="+95">
+              <div class="cfg__option-top"><span class="cfg__option-name">6 side plates</span><span class="cfg__option-price">+ $95</span></div>
+              <div class="cfg__option-desc">Maximum medal / sponsor display</div>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Summary / submit -->
+      <div class="summary">
+        <h3>Your Title, <em>itemized.</em></h3>
+        <div class="summary__rows" id="summaryRows">
+          <div class="summary__row"><span>Base · CNC Zinc</span><span>$329</span></div>
+          <div class="summary__row"><span>Plate Finish · 24K Gold</span><span>Included</span></div>
+          <div class="summary__row"><span>Medallion · World Globe</span><span>Included</span></div>
+          <div class="summary__row"><span>Leather · Midnight Black</span><span>Included</span></div>
+          <div class="summary__row"><span>Side Plates · 2</span><span>Included</span></div>
+          <div class="summary__row"><span>Hand-stitching &amp; assembly</span><span>$100</span></div>
+        </div>
+        <div class="summary__total">
+          <div>
+            <div class="summary__total-label">Forged total</div>
+            <small style="font-size:11px;color:var(--bone-400);letter-spacing:.16em;text-transform:uppercase;">3D mockup in 48h · 4-week build</small>
+          </div>
+          <span class="summary__total-val" id="summaryTotal">$429</span>
+        </div>
+        <button class="btn btn--gold btn--lg btn--arrow" style="width:100%;" data-add-cart>Forge My Belt — Begin Build</button>
+        <button class="btn btn--ghost" style="width:100%;">Save This Configuration</button>
+        <p class="cfg__hint" style="text-align:center;">No charges yet. We send a 3D mockup before any plates are cut.</p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <div class="footer__brand-text">MS <em>Belts</em></div>
+        <p style="margin-top:18px;color:var(--bone-300);font-size:14px;line-height:1.55;max-width:340px;">MS Creation Intl. Championship-grade replicas and custom titles, forged for the worthy. CNC zinc, 24K gold, hand-stitched leather.</p>
+        <div style="display:flex;gap:10px;margin-top:24px;">
+          <a class="icon-btn" href="https://www.instagram.com/msbelts2/" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+          <a class="icon-btn" href="https://www.facebook.com/profile.php?id=61575006107525" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.7c0-.9.3-1.5 1.5-1.5h1.5v-2.7c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1V10.5H7.5v3h2.6V21h3.4Z"/></svg></a>
+        </div>
+      </div>
+      <div><div class="footer__col-title">Shop</div><ul class="footer__links"><li><a href="shop.html">All Belts</a></li><li><a href="shop.html">CNC Series</a></li><li><a href="shop.html">24K Gold Series</a></li><li><a href="shop.html">Automated HD</a></li><li><a href="builder.html">Custom Builder</a></li></ul></div>
+      <div><div class="footer__col-title">Company</div><ul class="footer__links"><li><a href="about.html">About MS</a></li><li><a href="blog.html">Journal</a></li><li><a href="contact.html">Contact</a></li><li><a href="contact.html">Wholesale</a></li></ul></div>
+      <div><div class="footer__col-title">Support</div><ul class="footer__links"><li><a href="contact.html">Shipping &amp; Returns</a></li><li><a href="contact.html">Sizing &amp; Care</a></li><li><a href="contact.html">Warranty</a></li><li><a href="contact.html">Privacy Policy</a></li></ul></div>
+    </div>
+    <div class="footer__bottom">
+      <div>© 2026 MS Creation Intl. All rights reserved.</div>
+      <div class="footer__pay"><span>Visa</span><span>Mastercard</span><span>Amex</span><span>Apple Pay</span><span>Shop Pay</span></div>
+    </div>
+  </div>
+</footer>
+
+<!-- cart drawer -->
+<div class="cart-overlay" data-cart-overlay></div>
+<aside class="cart-drawer" data-cart-drawer aria-label="Cart">
+  <div class="cart-drawer__head">
+    <span class="cart-drawer__title">Your Cart</span>
+    <button class="icon-btn" data-cart-close aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="cart-drawer__body">
+    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--gold-500)" stroke-width="1"><path d="M5 6h15l-2 11H7L5 6Z"/><path d="M5 6 4 3H2"/></svg>
+    <h3 style="font-family:var(--font-serif);font-style:italic;font-size:26px;">Build started.</h3>
+    <p>We've reserved a forge slot. Watch your inbox — your 3D mockup arrives in 48 hours.</p>
+    <a class="btn btn--gold" href="shop.html">Browse the Roster</a>
+  </div>
+</aside>
+
+<script>
+// ====== Live preview state ======
+const STATE = {
+  series:    { val: 'CNC Zinc',         price: 329 },
+  finish:    { val: '24K Gold',         price: 0,    finish: 'gold' },
+  medallion: { val: 'World Globe',      price: 0,    top: 'WORLD', bottom: 'CHAMPION' },
+  leather:   { val: 'Midnight Black',   price: 0,    color: '#1a1a1a' },
+  sides:     { val: '2 plates',         price: 0,    sides: 2 },
+  engrave:   { val: '',                 price: 0 }
+};
+const BASE_LABOR = 100; // hand-stitching & assembly
+
+const fillGradients = {
+  gold:    'url(#goldX)',
+  silver:  'url(#silverX)',
+  bronze:  'url(#bronzeX)',
+  twotone: 'url(#goldX)' // center stays gold; we'll swap sides separately
+};
+
+function render() {
+  // strap color
+  document.getElementById('strap').setAttribute('fill', STATE.leather.color);
+  // stitch color follows plate finish (loose effect)
+  const fillRef = fillGradients[STATE.finish.finish] || 'url(#goldX)';
+
+  // Center plate: recolor outer ring + medallion + arcs
+  const centerPlate = document.getElementById('centerPlate');
+  centerPlate.querySelectorAll('ellipse, circle, path, text').forEach((el) => {
+    const tag = el.tagName.toLowerCase();
+    const hasFill = el.getAttribute('fill');
+    const hasStroke = el.getAttribute('stroke');
+    if (hasFill && hasFill.startsWith('url')) el.setAttribute('fill', fillRef);
+    if (hasStroke && hasStroke.startsWith('url')) el.setAttribute('stroke', fillRef);
+  });
+
+  // Side plates: handle twotone (sides become silver)
+  const sideRef = STATE.finish.finish === 'twotone' ? 'url(#silverX)' : fillRef;
+  const sidePlatesG = document.getElementById('sidePlates');
+  // We render side plates dynamically based on count
+  const sideCount = STATE.sides.sides;
+  let sidesSvg = '';
+  if (sideCount === 2) {
+    sidesSvg = `
+      <rect x="120" y="216" width="100" height="68" fill="${sideRef}" opacity="0.95"/>
+      <rect x="126" y="222" width="88" height="56" fill="#1a1410"/>
+      <text x="170" y="256" text-anchor="middle" font-family="Anton" font-size="12" fill="${sideRef}" letter-spacing="2">★</text>
+      <rect x="580" y="216" width="100" height="68" fill="${sideRef}" opacity="0.95"/>
+      <rect x="586" y="222" width="88" height="56" fill="#1a1410"/>
+      <text x="630" y="256" text-anchor="middle" font-family="Anton" font-size="12" fill="${sideRef}" letter-spacing="2">★</text>
+    `;
+  } else if (sideCount === 4) {
+    const xs = [80, 200, 510, 630];
+    sidesSvg = xs.map(x => `
+      <rect x="${x}" y="216" width="80" height="68" fill="${sideRef}" opacity="0.95"/>
+      <rect x="${x+5}" y="221" width="70" height="58" fill="#1a1410"/>
+      <text x="${x+40}" y="256" text-anchor="middle" font-family="Anton" font-size="12" fill="${sideRef}" letter-spacing="2">★</text>
+    `).join('');
+  } else if (sideCount === 6) {
+    const xs = [50, 150, 240, 510, 600, 700];
+    sidesSvg = xs.map(x => `
+      <rect x="${x}" y="222" width="60" height="58" fill="${sideRef}" opacity="0.95"/>
+      <rect x="${x+4}" y="226" width="52" height="50" fill="#1a1410"/>
+      <text x="${x+30}" y="256" text-anchor="middle" font-family="Anton" font-size="10" fill="${sideRef}" letter-spacing="1">★</text>
+    `).join('');
+  } else {
+    sidesSvg = '';
+  }
+  sidePlatesG.innerHTML = sidesSvg;
+
+  // Engraved text on medallion
+  document.getElementById('topText').textContent = STATE.medallion.top;
+  document.getElementById('bottomText').textContent = STATE.medallion.bottom;
+  document.getElementById('topText').setAttribute('fill', fillRef);
+  document.getElementById('bottomText').setAttribute('fill', fillRef);
+
+  // Nameplate text below
+  const namePlate = document.getElementById('namePlateText');
+  if (STATE.engrave.val) {
+    namePlate.textContent = `— ${STATE.engrave.val} —`;
+    namePlate.setAttribute('opacity', '1');
+    namePlate.setAttribute('fill', fillRef);
+  } else {
+    namePlate.setAttribute('opacity', '0');
+  }
+
+  // Caption
+  document.getElementById('captionName').textContent =
+    STATE.engrave.val ? STATE.engrave.val : `${STATE.medallion.val} Champion`;
+
+  // Pricing
+  const total = STATE.series.price + STATE.finish.price + STATE.medallion.price
+              + STATE.leather.price + STATE.sides.price + STATE.engrave.price + BASE_LABOR;
+  document.getElementById('captionPrice').textContent = `$${total}`;
+  document.getElementById('summaryTotal').textContent = `$${total}`;
+
+  // Summary rows
+  const fmtDelta = (v) => v === 0 ? 'Included' : (v > 0 ? `+ $${v}` : `− $${Math.abs(v)}`);
+  document.getElementById('summaryRows').innerHTML = `
+    <div class="summary__row"><span>Base · ${STATE.series.val}</span><span>$${STATE.series.price}</span></div>
+    <div class="summary__row"><span>Plate Finish · ${STATE.finish.val}</span><span>${fmtDelta(STATE.finish.price)}</span></div>
+    <div class="summary__row"><span>Medallion · ${STATE.medallion.val}</span><span>${fmtDelta(STATE.medallion.price)}</span></div>
+    <div class="summary__row"><span>Leather · ${STATE.leather.val}</span><span>Included</span></div>
+    <div class="summary__row"><span>Side Plates · ${STATE.sides.val}</span><span>${fmtDelta(STATE.sides.price)}</span></div>
+    ${STATE.engrave.val ? `<div class="summary__row"><span>Nameplate Engraving</span><span>+ $39</span></div>` : ''}
+    <div class="summary__row"><span>Hand-stitching &amp; assembly</span><span>$${BASE_LABOR}</span></div>
+  `;
+
+  // Update head vals
+  document.querySelector('[data-val="series"]').textContent = STATE.series.val;
+  document.querySelector('[data-val="finish"]').textContent = STATE.finish.val;
+  document.querySelector('[data-val="medallion"]').textContent = STATE.medallion.val;
+  document.querySelector('[data-val="leather"]').textContent = STATE.leather.val;
+  document.querySelector('[data-val="sides"]').textContent = STATE.sides.val;
+  document.querySelector('[data-val="engraving"]').textContent = STATE.engrave.val || 'Optional';
+}
+
+// Wire up option clicks
+const seriesBasePrice = { 'CNC Zinc': 329, 'Automated HD': 249, '24K Gold': 449, 'SD Series': 199 };
+
+document.querySelectorAll('[data-group]').forEach((group) => {
+  group.addEventListener('click', (e) => {
+    const btn = e.target.closest('.cfg__option, .cfg__swatch');
+    if (!btn) return;
+    group.querySelectorAll('.cfg__option, .cfg__swatch').forEach(o => o.classList.remove('is-active'));
+    btn.classList.add('is-active');
+    const groupName = group.dataset.group;
+    const val = btn.dataset.val;
+    const deltaRaw = btn.dataset.price;
+    const delta = deltaRaw ? parseInt(deltaRaw.replace(/[^-\d]/g, ''), 10) || 0 : 0;
+
+    if (groupName === 'series') {
+      STATE.series.val = val;
+      STATE.series.price = seriesBasePrice[val];
+      STATE.finish.price = 0; // reset relatives
+    } else if (groupName === 'finish') {
+      STATE.finish.val = val;
+      STATE.finish.price = delta;
+      STATE.finish.finish = btn.dataset.finish;
+    } else if (groupName === 'medallion') {
+      STATE.medallion.val = val;
+      STATE.medallion.price = delta;
+      STATE.medallion.top = btn.dataset.top;
+      STATE.medallion.bottom = btn.dataset.bottom;
+    } else if (groupName === 'leather') {
+      STATE.leather.val = val;
+      STATE.leather.color = btn.dataset.color;
+    } else if (groupName === 'sides') {
+      STATE.sides.val = val;
+      STATE.sides.price = delta;
+      STATE.sides.sides = parseInt(btn.dataset.sides, 10);
+    }
+    render();
+  });
+});
+
+document.getElementById('engraveInput').addEventListener('input', (e) => {
+  const v = e.target.value.trim();
+  STATE.engrave.val = v;
+  STATE.engrave.price = v ? 39 : 0;
+  render();
+});
+
+render();
+</script>
+
+<script src="assets/site.js"></script>
+</body>
+</html>
